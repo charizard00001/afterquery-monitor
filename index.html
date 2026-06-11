@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurity — Employment Agreement · Shashank Yadav</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0c0f1a;
+    --navy-mid:   #111827;
+    --navy-card:  #141c2e;
+    --navy-edge:  #1a2540;
+    --gold:       #c9a84c;
+    --gold-light: #e2c47a;
+    --gold-dim:   #7a5e28;
+    --smoke:      #8896b0;
+    --mist:       #c2cedf;
+    --white:      #eef2f8;
+    --green:      #3ecf8e;
+    --red:        #f87171;
+    --amber:      #fbbf24;
+    --border:     rgba(201,168,76,0.15);
+    --border-hi:  rgba(201,168,76,0.4);
+    --serif:      'Cormorant Garamond', Georgia, serif;
+    --sans:       'Inter', system-ui, sans-serif;
+    --mono:       'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--mist);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── AMBIENT BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,168,76,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 5% 90%, rgba(62,120,180,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HEADER ── */
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--border);
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .masthead-left { flex: 1; min-width: 280px; }
+
+  .doc-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .masthead h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .masthead-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .badge.signed { background: rgba(62,207,142,0.08); border-color: rgba(62,207,142,0.3); color: var(--green); }
+
+  .signed-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .masthead-date {
+    font-size: 11px;
+    color: var(--smoke);
+    font-family: var(--mono);
+  }
+
+  /* ── DIVIDER ── */
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 0;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+
+  @media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .span-3 { grid-column: span 2; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .span-2, .span-3 { grid-column: span 1; }
+  }
+
+  /* ── SECTION TITLE ── */
+  .section {
+    margin-top: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hi);
+    box-shadow: 0 4px 32px rgba(201,168,76,0.07);
+  }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.75;
+  }
+
+  .card-value {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .card-value.large { font-size: 32px; }
+  .card-value.mono { font-family: var(--mono); font-size: 22px; color: var(--gold-light); }
+
+  .card-sub {
+    font-size: 11px;
+    color: var(--smoke);
+    line-height: 1.4;
+  }
+
+  /* ── STAT PILL ── */
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(201,168,76,0.08);
+    border-radius: 20px;
+    padding: 2px 9px;
+    font-size: 10px;
+    color: var(--gold-light);
+    font-family: var(--mono);
+    margin-top: 8px;
+  }
+
+  /* ── COMPENSATION CHART ── */
+  .comp-chart-wrap {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 28px 24px;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .comp-chart-wrap.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease 0.1s, transform 0.55s ease 0.1s, border-color 0.25s;
+  }
+  .comp-chart-wrap:hover { border-color: var(--border-hi); box-shadow: 0 4px 32px rgba(201,168,76,0.07); }
+
+  .comp-chart-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .comp-chart-sub {
+    font-size: 11px;
+    color: var(--smoke);
+    margin-bottom: 24px;
+  }
+
+  .comp-visual {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Donut */
+  .donut-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+  }
+  .donut-svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .donut-center-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .donut-center-lbl {
+    font-size: 9px;
+    color: var(--smoke);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Bars */
+  .comp-bars { flex: 1; min-width: 240px; }
+  .bar-row { margin-bottom: 14px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .bar-name { font-size: 12px; color: var(--mist); }
+  .bar-amount {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold-light);
+  }
+  .bar-track {
+    height: 5px;
+    background: var(--navy-edge);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* Legend */
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 130px;
+  }
+  .legend-row { display: flex; align-items: center; gap: 8px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+  .legend-lbl { font-size: 11px; color: var(--smoke); }
+  .legend-val { font-family: var(--mono); font-size: 10px; color: var(--mist); margin-left: auto; }
+
+  /* ── DETAIL LIST ── */
+  .detail-list { list-style: none; }
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+  }
+  .detail-item:last-child { border-bottom: none; }
+  .detail-key {
+    font-size: 11px;
+    color: var(--smoke);
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .detail-val {
+    font-size: 12px;
+    color: var(--mist);
+    text-align: right;
+    font-weight: 500;
+  }
+  .detail-val.gold { color: var(--gold-light); font-family: var(--mono); }
+  .detail-val.green { color: var(--green); }
+  .detail-val.amber { color: var(--amber); }
+  .detail-val.red { color: var(--red); }
+
+  /* ── CLAUSE CARD ── */
+  .clause {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-dim);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    transition: border-left-color 0.2s, box-shadow 0.2s;
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  .clause.visible {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.4s ease, transform 0.4s ease, border-left-color 0.2s, box-shadow 0.2s;
+  }
+  .clause:hover { border-left-color: var(--gold); box-shadow: 2px 0 20px rgba(201,168,76,0.08); }
+  .clause:hover .clause-icon { opacity: 1; }
+
+  .clause-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .clause-icon {
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .clause-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+  .clause-body {
+    font-size: 12px;
+    color: var(--smoke);
+    line-height: 1.65;
+  }
+  .clause-body strong { color: var(--mist); font-weight: 500; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .tl-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid var(--gold);
+  }
+  .tl-dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(201,168,76,0.5); }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+  .tl-title { font-size: 13px; color: var(--white); font-weight: 500; margin-bottom: 2px; }
+  .tl-desc { font-size: 11px; color: var(--smoke); }
+
+  /* ── LEAVE TABLE ── */
+  .leave-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .leave-chip {
+    background: var(--navy-edge);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .leave-chip:hover { border-color: var(--border-hi); }
+  .leave-days {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .leave-type { font-size: 10px; color: var(--smoke); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── REPORTING ── */
+  .org-node {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .org-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--navy-edge));
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--gold-light);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .org-name { font-size: 13px; color: var(--white); font-weight: 500; }
+  .org-title { font-size: 10px; color: var(--smoke); margin-top: 1px; }
+
+  .org-connector {
+    width: 1px;
+    height: 18px;
+    background: linear-gradient(to bottom, var(--gold-dim), var(--navy-edge));
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-text {
+    font-size: 10px;
+    color: var(--smoke);
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .footer-sig {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* ── TOOLTIP ── */
+  [data-tip] { position: relative; cursor: help; }
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy-edge);
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10px;
+    color: var(--mist);
+    white-space: nowrap;
+    font-family: var(--sans);
+    letter-spacing: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ── HIGHLIGHT ── */
+  .hl-gold { color: var(--gold-light); }
+  .hl-green { color: var(--green); }
+  .hl-red { color: var(--red); }
+  .hl-amber { color: var(--amber); }
+  .mono { font-family: var(--mono); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .clause, .tl-item, .comp-chart-wrap {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ═══════════════ MASTHEAD ═══════════════ -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <p class="doc-eyebrow">Employment Agreement · Insurity India</p>
+      <h1>Shashank <em>Yadav</em></h1>
+    </div>
+    <div class="masthead-meta">
+      <div class="badge signed"><span class="signed-dot"></span>E-Signed · 11 June 2026</div>
+      <div class="badge">Software Engineer I</div>
+      <p class="masthead-date">Agreement dated 09 Jun 2026 · Effective 16 Jun 2026</p>
+    </div>
+  </header>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Overview</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <p class="card-label">Total CTC</p>
+        <p class="card-value mono">₹28.6L</p>
+        <p class="card-sub">Annual cost to company<br>incl. retirals &amp; variable</p>
+        <span class="stat-pill">+Insurance ~₹1.4L</span>
+      </div>
+      <div class="card">
+        <p class="card-label">Gross Salary</p>
+        <p class="card-value mono">₹25.1L</p>
+        <p class="card-sub">Fixed annual gross<br>₹2,09,158 / month</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Joining Date</p>
+        <p class="card-value large">16 Jun</p>
+        <p class="card-sub">2026 · Noida, India<br>Embassy Oxygen, Sec 144</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Retention Bonus</p>
+        <p class="card-value mono">₹2L</p>
+        <p class="card-sub">Paid month 1<br>Clawback &lt; 12 months</p>
+        <span class="stat-pill hl-amber">⚠ 12-month lock-in</span>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card">
+        <p class="card-label">Company</p>
+        <p class="card-value" style="font-size:15px;font-family:var(--serif)">Insurity Solutions India Pvt. Ltd.</p>
+        <p class="card-sub">6th Floor, Tower 1 · Embassy Oxygen Business Park<br>Plot 07, Sector-144, Gautam Buddha Nagar, UP–201304</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Reporting Manager</p>
+        <p class="card-value" style="font-size:18px;font-family:var(--serif)">Tanveer Siddiqui</p>
+        <p class="card-sub">Reporting structure may change at company discretion</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Working Hours</p>
+        <p class="card-value" style="font-size:18px">9 hrs / day</p>
+        <p class="card-sub">Mon – Fri · 5-day week<br>Incl. 1 hr break daily</p>
+        <span class="stat-pill">OT possible per biz needs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ COMPENSATION ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Compensation Breakdown</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="comp-chart-wrap" id="compChart">
+      <p class="comp-chart-title">Annual Package Architecture</p>
+      <p class="comp-chart-sub">Total CTC ₹28,59,800 · Gross ₹25,09,893 · Monthly in-hand est. ₹1,60,000–₹1,75,000*</p>
+
+      <div class="comp-visual">
+        <!-- Donut -->
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 160 160">
+            <!-- Fixed Gross -->
+            <circle id="d1" cx="80" cy="80" r="60" fill="none" stroke="#c9a84c" stroke-width="18" stroke-dasharray="0 377" stroke-linecap="round"/>
+            <!-- Retirals -->
+            <circle id="d2" cx="80" cy="80" r="60" fill="none" stroke="#4a7fcb" stroke-width="18" stroke-dasharray="0 377" stroke-linecap="round"/>
+            <!-- Variable -->
+            <circle id="d3" cx="80" cy="80" r="60" fill="none" stroke="#3ecf8e" stroke-width="18" stroke-dasharray="0 377" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-center-val">₹28.6L</span>
+            <span class="donut-center-lbl">Total CTC</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="donut-legend">
+          <div class="legend-row">
+            <span class="legend-dot" style="background:#c9a84c"></span>
+            <span class="legend-lbl">Fixed Gross</span>
+            <span class="legend-val">87.8%</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-dot" style="background:#4a7fcb"></span>
+            <span class="legend-lbl">Retirals</span>
+            <span class="legend-val">7.8%</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-dot" style="background:#3ecf8e"></span>
+            <span class="legend-lbl">Variable / Bonus</span>
+            <span class="legend-val">4.4%</span>
+          </div>
+        </div>
+
+        <!-- Bars -->
+        <div class="comp-bars">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Basic Salary</span>
+              <span class="bar-amount">₹13,35,047</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="46.7" style="background:var(--gold)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">House Rent Allowance</span>
+              <span class="bar-amount">₹6,67,523</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="23.3" style="background:var(--gold-dim)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Conveyance Allowance</span>
+              <span class="bar-amount">₹3,61,319</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="12.6" style="background:#8a6820"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">LTA (8.33% of Basic)</span>
+              <span class="bar-amount">₹1,11,204</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="3.9" style="background:#4a7fcb"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Communication Allowance</span>
+              <span class="bar-amount">₹34,800</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="1.2" style="background:#4a7fcb"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Employer PF</span>
+              <span class="bar-amount">₹1,60,200</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="5.6" style="background:#3ecf8e"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Gratuity</span>
+              <span class="bar-amount">₹64,212</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="2.2" style="background:#3ecf8e"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Annual Bonus (DIP, up to 5%)</span>
+              <span class="bar-amount">₹1,25,495</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-pct="4.4" style="background:var(--amber)"></div></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:10px;color:var(--smoke);margin-top:18px;">* In-hand estimate after TDS (~30% effective rate on gross), Employee PF (₹13,350/mo), and Professional Tax. Actual depends on tax regime &amp; deductions.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ IMPORTANT DATES ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Important Dates &amp; Milestones</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card span-1" style="padding:24px 28px">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot active"></div>
+            <p class="tl-date">09 JUN 2026</p>
+            <p class="tl-title">Agreement Executed</p>
+            <p class="tl-desc">E-signed by both parties via OneSpan Sign</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot active"></div>
+            <p class="tl-date">16 JUN 2026</p>
+            <p class="tl-title">Day 1 · Effective Date</p>
+            <p class="tl-desc">Employment commences · Retention bonus credited with first salary</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-date">16 SEP 2026 · +3 months</p>
+            <p class="tl-title">Notice Period Upgrade</p>
+            <p class="tl-desc">Notice period extends from 7 days → 3 months</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-date">16 DEC 2026 · +6 months</p>
+            <p class="tl-title">Change Agent Skills Target</p>
+            <p class="tl-desc">Expected to develop change-agent capability per JD</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-date">16 JUN 2027 · +12 months</p>
+            <p class="tl-title">Retention Bonus Lock-in Clears</p>
+            <p class="tl-desc">₹2,00,000 no longer subject to clawback on exit</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-date">16 DEC 2027 · +18 months</p>
+            <p class="tl-title">Senior JD Responsibilities Unlock</p>
+            <p class="tl-desc">Complex estimation, QA partnership, technical documentation</p>
+          </div>
+        </div>
+      </div>
+      <div class="card span-1">
+        <p class="card-label">Key Figures at a Glance</p>
+        <ul class="detail-list">
+          <li class="detail-item">
+            <span class="detail-key">Monthly Gross</span>
+            <span class="detail-val gold">₹2,09,158</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Monthly Basic</span>
+            <span class="detail-val gold">₹1,11,254</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Monthly HRA</span>
+            <span class="detail-val gold">₹55,627</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Monthly PF (Employer)</span>
+            <span class="detail-val gold">₹13,350</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Notice — First 3 months</span>
+            <span class="detail-val amber">7 days</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Notice — After 3 months</span>
+            <span class="detail-val amber">3 months</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Non-Compete Duration</span>
+            <span class="detail-val red">12 months post-exit</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">DIP Bonus Target</span>
+            <span class="detail-val green">0 – 5% of Gross</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Retention Bonus</span>
+            <span class="detail-val gold">₹2,00,000</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Max Annual Bonus (est.)</span>
+            <span class="detail-val green">~₹1,25,495</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Governing Jurisdiction</span>
+            <span class="detail-val">Uttar Pradesh, India</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ LEAVE & BENEFITS ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Leave &amp; Benefits</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-label" style="margin-bottom:16px">Annual Leave Entitlements</p>
+        <div class="leave-grid">
+          <div class="leave-chip" data-tip="Earned Leave — unused may carry forward">
+            <p class="leave-days">15</p>
+            <p class="leave-type">Earned Leave</p>
+          </div>
+          <div class="leave-chip" data-tip="Casual Leave for personal needs">
+            <p class="leave-days">10</p>
+            <p class="leave-type">Casual Leave</p>
+          </div>
+          <div class="leave-chip" data-tip="Sick Leave with medical cert for extended periods">
+            <p class="leave-days">15</p>
+            <p class="leave-type">Sick Leave</p>
+          </div>
+          <div class="leave-chip" data-tip="Birthday / Celebration day — 1 per year">
+            <p class="leave-days">1</p>
+            <p class="leave-type">Celebration</p>
+          </div>
+          <div class="leave-chip" data-tip="Public holidays as declared by Company">
+            <p class="leave-days">10</p>
+            <p class="leave-type">Public Hols</p>
+          </div>
+          <div class="leave-chip" style="border-color:var(--gold-dim)">
+            <p class="leave-days" style="color:var(--gold-light)">51</p>
+            <p class="leave-type" style="color:var(--gold)">Total Days</p>
+          </div>
+        </div>
+        <p style="font-size:10px;color:var(--smoke);margin-top:14px;">All leaves per calendar year · Subject to Employee Handbook revision</p>
+      </div>
+      <div class="card">
+        <p class="card-label" style="margin-bottom:14px">Benefits Package</p>
+        <ul class="detail-list">
+          <li class="detail-item">
+            <span class="detail-key">Insurance Plan</span>
+            <span class="detail-val green">~₹1.4L / year</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Coverage</span>
+            <span class="detail-val">Self + Family (comprehensive)</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Employer PF</span>
+            <span class="detail-val green">₹1,60,200 / yr</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Gratuity</span>
+            <span class="detail-val green">₹64,212 / yr</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">LTA</span>
+            <span class="detail-val gold">₹1,11,204 / yr</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Business Expenses</span>
+            <span class="detail-val">Reimbursed w/ docs</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Insurity Academy</span>
+            <span class="detail-val green">4 insurance courses</span>
+          </li>
+          <li class="detail-item">
+            <span class="detail-key">Training / Deputation</span>
+            <span class="detail-val">Domestic &amp; International</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ KEY TERMS ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Key Clauses &amp; Conditions</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="clause" id="cl1">
+      <div class="clause-head">
+        <span class="clause-icon">🔒</span>
+        <span class="clause-title">Non-Competition</span>
+      </div>
+      <p class="clause-body">Prohibited from engaging — directly or indirectly — in any competing business in India during employment and for <strong>12 months post-termination</strong>. Includes advisory roles and activities similar to Insurity's core business. Exception: passive equity holdings ≤ 2% in publicly listed companies.</p>
+    </div>
+
+    <div class="clause" id="cl2">
+      <div class="clause-head">
+        <span class="clause-icon">🚫</span>
+        <span class="clause-title">Non-Solicitation</span>
+      </div>
+      <p class="clause-body">For <strong>12 months post-employment</strong>, cannot solicit or entice away any employee, consultant, client, customer, business partner, or key vendor of Insurity. Also prohibits dealings with persons who were key contacts during employment.</p>
+    </div>
+
+    <div class="clause" id="cl3">
+      <div class="clause-head">
+        <span class="clause-icon">🧠</span>
+        <span class="clause-title">Intellectual Property Assignment</span>
+      </div>
+      <p class="clause-body">All inventions, software, source code, design rights, patents, trademarks, and any IP created <strong>during or resulting from employment</strong> vest entirely in Insurity on a perpetual, worldwide, royalty-free basis. Moral rights are waived to the extent permitted by law. No existing IP is excluded from this assignment.</p>
+    </div>
+
+    <div class="clause" id="cl4">
+      <div class="clause-head">
+        <span class="clause-icon">🤫</span>
+        <span class="clause-title">Confidentiality (Perpetual)</span>
+      </div>
+      <p class="clause-body">Covers management methods, financials, business strategies, client data, employee information, software, and all proprietary information. Obligation is <strong>perpetual — survives termination indefinitely</strong>. All confidential materials must be returned upon request or at exit.</p>
+    </div>
+
+    <div class="clause" id="cl5">
+      <div class="clause-head">
+        <span class="clause-icon">⏳</span>
+        <span class="clause-title">Notice Period &amp; Garden Leave</span>
+      </div>
+      <p class="clause-body"><strong>First 3 months:</strong> 7 days notice (either side). <strong>After 3 months:</strong> 3 months notice required. Company may pay salary in lieu of notice. Upon notice, Company may place employee on <em>Garden Leave</em> — full pay continues but access to premises and communication with colleagues is restricted.</p>
+    </div>
+
+    <div class="clause" id="cl6">
+      <div class="clause-head">
+        <span class="clause-icon">💰</span>
+        <span class="clause-title">Retention Bonus Clawback</span>
+      </div>
+      <p class="clause-body">₹2,00,000 retention bonus is paid in the <strong>first month's salary</strong>. If you resign or are terminated within <strong>12 months of the date of joining</strong>, the full amount must be repaid to Insurity. Company reserves the right to deduct from final salary.</p>
+    </div>
+
+    <div class="clause" id="cl7">
+      <div class="clause-head">
+        <span class="clause-icon">📵</span>
+        <span class="clause-title">Non-Disparagement</span>
+      </div>
+      <p class="clause-body">Cannot make negative statements about Insurity, its group, officers, employees, clients, or agents — whether during or after employment — <strong>including on social media</strong> (X/Twitter, LinkedIn, Facebook, WhatsApp). Applies to any content that could damage the company's interests or reputation.</p>
+    </div>
+
+    <div class="clause" id="cl8">
+      <div class="clause-head">
+        <span class="clause-icon">⚡</span>
+        <span class="clause-title">Termination for Cause (Immediate, No Pay)</span>
+      </div>
+      <p class="clause-body">Company may terminate with <strong>zero notice and zero payment</strong> for serious misconduct including: theft, dishonesty, harassment, fraud, unauthorized absence &gt;10 days, false credentials, unauthorized IP disclosure, reputational damage, or material policy breach.</p>
+    </div>
+
+    <div class="clause" id="cl9">
+      <div class="clause-head">
+        <span class="clause-icon">💼</span>
+        <span class="clause-title">Outside Work &amp; Conflict of Interest</span>
+      </div>
+      <p class="clause-body">During employment, <strong>prior written approval required</strong> for any outside work or business activity that could adversely affect Insurity. Must immediately disclose any conflict of interest situations. Full-time commitment is expected during working hours.</p>
+    </div>
+
+    <div class="clause" id="cl10">
+      <div class="clause-head">
+        <span class="clause-icon">📋</span>
+        <span class="clause-title">Background Check &amp; Onboarding Conditions</span>
+      </div>
+      <p class="clause-body">Employment contingent on: successful background verification (criminal, OIG, employment history), satisfactory references, and medical fitness. Company may conduct <strong>periodic additional screenings</strong> during employment, including government-mandated security clearances.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ REPORTING ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Organizational Structure</span>
+      <div class="section-line"></div>
+    </div>
+    <div style="max-width:320px">
+      <div class="org-node">
+        <div class="org-avatar">LP</div>
+        <div>
+          <p class="org-name">Lokesh Prasad</p>
+          <p class="org-title">Managing Director · Insurity India</p>
+        </div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-node">
+        <div class="org-avatar">TS</div>
+        <div>
+          <p class="org-name">Tanveer Siddiqui</p>
+          <p class="org-title">Direct Reporting Manager</p>
+        </div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-node" style="border-color:var(--gold-dim)">
+        <div class="org-avatar" style="border-color:var(--gold-light);background:linear-gradient(135deg,rgba(201,168,76,0.3),var(--navy-edge))">SY</div>
+        <div>
+          <p class="org-name" style="color:var(--gold-light)">Shashank Yadav</p>
+          <p class="org-title">Software Engineer I · Joining 16 Jun 2026</p>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--smoke);margin-top:12px;">Reporting relationships and designation may change at Company's discretion per clause 2.2</p>
+  </section>
+
+  <!-- ═══════════════ JOB DESCRIPTION ═══════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Role &amp; Expectations</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <p class="card-label">Day 1 Technical Stack</p>
+        <ul class="detail-list">
+          <li class="detail-item"><span class="detail-key">Architecture</span><span class="detail-val">OOP &amp; SOLID Principles</span></li>
+          <li class="detail-item"><span class="detail-key">Data</span><span class="detail-val">Data Structures · Databases</span></li>
+          <li class="detail-item"><span class="detail-key">Platform</span><span class="detail-val">Microsoft Full-Stack (.NET)</span></li>
+          <li class="detail-item"><span class="detail-key">Formats</span><span class="detail-val">XML / JSON</span></li>
+          <li class="detail-item"><span class="detail-key">Version Control</span><span class="detail-val">Git / VCS</span></li>
+          <li class="detail-item"><span class="detail-key">Productivity</span><span class="detail-val">MS Office</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="card-label">Immediate Responsibilities</p>
+        <ul class="detail-list">
+          <li class="detail-item"><span class="detail-key">Design</span><span class="detail-val">Solve problems w/ min supervision</span></li>
+          <li class="detail-item"><span class="detail-key">Development</span><span class="detail-val">Insurity coding standards + docs</span></li>
+          <li class="detail-item"><span class="detail-key">Troubleshooting</span><span class="detail-val">1st-level defect remediation</span></li>
+          <li class="detail-item"><span class="detail-key">Testing</span><span class="detail-val">Unit tests for all code changes</span></li>
+          <li class="detail-item"><span class="detail-key">Documentation</span><span class="detail-val">Code comments + impact assessment</span></li>
+          <li class="detail-item"><span class="detail-key">Estimations</span><span class="detail-val">Basic to moderate complexity</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="card-label">Certifications Required</p>
+        <ul class="detail-list">
+          <li class="detail-item"><span class="detail-key">Course 1</span><span class="detail-val amber">Intro to Insurance</span></li>
+          <li class="detail-item"><span class="detail-key">Course 2</span><span class="detail-val amber">Types of Insurance</span></li>
+          <li class="detail-item"><span class="detail-key">Course 3</span><span class="detail-val amber">Life Cycle of a Policy</span></li>
+          <li class="detail-item"><span class="detail-key">Course 4</span><span class="detail-val amber">Insurance Entities</span></li>
+          <li class="detail-item"><span class="detail-key">Travel</span><span class="detail-val">0 – 25%</span></li>
+          <li class="detail-item"><span class="detail-key">Experience Band</span><span class="detail-val green">0 – 2 years</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="doc-footer">
+    <p class="footer-text">INSURITY SOLUTIONS INDIA PVT. LTD. · AGREEMENT DATED 09 JUN 2026 · CONFIDENTIAL</p>
+    <p class="footer-sig">Shashank Yadav</p>
+  </footer>
+
+</div>
+
+<script>
+  // ── INTERSECTION OBSERVER: staggered card reveals ──
+  const observed = document.querySelectorAll('.card, .comp-chart-wrap');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const idx = [...observed].indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), (idx % 8) * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  observed.forEach(el => io.observe(el));
+
+  // ── CLAUSE reveals ──
+  const clauses = document.querySelectorAll('.clause');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const idx = [...clauses].indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 60);
+        cio.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  clauses.forEach(el => cio.observe(el));
+
+  // ── TIMELINE reveals ──
+  const tlItems = document.querySelectorAll('.tl-item');
+  const tio = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const idx = [...tlItems].indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 80);
+        tio.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  tlItems.forEach(el => tio.observe(el));
+
+  // ── DONUT CHART ANIMATION ──
+  const TOTAL = 2859800;
+  const segments = [
+    { id: 'd1', val: 2509893, color: '#c9a84c', offset: 0 },
+    { id: 'd2', val: 224412,  color: '#4a7fcb', offset: 0 },
+    { id: 'd3', val: 125495,  color: '#3ecf8e', offset: 0 },
+  ];
+  const circ = 2 * Math.PI * 60; // ~377
+  const GAP = 4;
+
+  let cumOffset = 0;
+  segments.forEach(s => {
+    s.arc = (s.val / TOTAL) * circ - GAP;
+    s.startOffset = cumOffset;
+    cumOffset += s.arc + GAP;
+  });
+
+  const compChartEl = document.getElementById('compChart');
+  let animated = false;
+
+  const donutIO = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !animated) {
+      animated = true;
+      animateDonuts();
+      animateBars();
+      donutIO.disconnect();
+    }
+  }, { threshold: 0.3 });
+  donutIO.observe(compChartEl);
+
+  function animateDonuts() {
+    segments.forEach((s, i) => {
+      const el = document.getElementById(s.id);
+      const delay = i * 120;
+      const duration = 900;
+      const start = performance.now() + delay;
+
+      el.style.strokeDashoffset = circ; // start at beginning
+
+      function step(now) {
+        if (now < start) { requestAnimationFrame(step); return; }
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const dash = s.arc * ease;
+        const totalOffset = circ - s.startOffset;
+        el.style.strokeDasharray = `${dash} ${circ - dash}`;
+        el.style.strokeDashoffset = totalOffset;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function animateBars() {
+    document.querySelectorAll('.bar-fill').forEach((bar, i) => {
+      const pct = parseFloat(bar.dataset.pct);
+      setTimeout(() => {
+        bar.style.width = pct + '%';
+      }, i * 80);
+    });
+  }
+
+  // ── Initial trigger if already in view ──
+  setTimeout(() => {
+    document.querySelectorAll('.card, .comp-chart-wrap').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }, 100);
+</script>
+</body>
+</html>
